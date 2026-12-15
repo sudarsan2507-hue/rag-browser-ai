@@ -10,6 +10,8 @@ def raw_windows(text, max_chars, overlap):
     while start < len(text):
         end = start + max_chars
         chunks.append(text[start:end])
+        if end >= len(text):
+            break
         start = end - overlap
 
     return chunks

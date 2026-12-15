@@ -55,6 +55,11 @@ def test_raw_windows_covers_full_text_with_overlap():
     assert chunks[1] == text[7:17]
 
 
+@pytest.mark.parametrize("text", ["abcdefghijklmnop", "abcdefghijklmnopq"])
+def test_chunk_text_does_not_append_a_redundant_tail(text):
+    assert chunk_text(text, max_chars=10, overlap=3) == [text[:10], text[7:]]
+
+
 def test_chunk_text_empty_input_returns_empty_list():
     assert chunk_text("") == []
     assert chunk_text("   \n\n   ") == []
